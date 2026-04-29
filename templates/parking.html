@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Car Parking Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/parking.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="parking-icon">🚗</div>
+                <h1>Hotel Car Parking Management</h1>
+                <p class="subtitle">Queue-based FIFO Parking System</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Statistics Dashboard -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon">🚙</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="parked-count">0</div>
+                        <div class="stat-label">Vehicles Parked</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🅿️</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="available-spots">50</div>
+                        <div class="stat-label">Available Spots</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="total-served">0</div>
+                        <div class="stat-label">Total Served</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="utilization">0%</div>
+                        <div class="stat-label">Utilization</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Park Vehicle Form -->
+            <section class="form-section">
+                <h2>🚗 Park New Vehicle</h2>
+                <form id="park-vehicle-form">
+                    <div class="form-group">
+                        <label for="license-plate">License Plate Number *</label>
+                        <input type="text" id="license-plate" name="license_plate" 
+                               placeholder="ABC-1234" required maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle-type">Vehicle Type</label>
+                        <select id="vehicle-type" name="vehicle_type" required>
+                            <option value="Car">Car</option>
+                            <option value="Motorcycle">Motorcycle</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Truck">Truck</option>
+                            <option value="Van">Van</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="owner-name">Owner Name (Optional)</label>
+                        <input type="text" id="owner-name" name="owner_name" 
+                               placeholder="Enter owner name">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">🚗</span>
+                        Park Vehicle
+                    </button>
+                </form>
+            </section>
+
+            <!-- Parking Actions -->
+            <section class="actions-section">
+                <button id="exit-btn" class="btn btn-success" disabled>
+                    <span class="btn-icon">🚪</span>
+                    Exit First Vehicle (FIFO)
+                </button>
+                <button id="clear-btn" class="btn btn-danger" disabled>
+                    <span class="btn-icon">🗑️</span>
+                    Clear Parking
+                </button>
+            </section>
+
+            <!-- Parking Queue Visualization -->
+            <section class="queue-section">
+                <h2>Parking Queue <span class="queue-badge" id="queue-badge">0</span></h2>
+                <div class="parking-container">
+                    <div class="parking-gate">
+                        <div class="gate-display">
+                            <div class="gate-status" id="gate-status">Ready</div>
+                            <div class="gate-icon">🚧</div>
+                        </div>
+                    </div>
+                    <div class="parking-lot" id="parking-lot">
+                        <div class="parking-empty" id="parking-empty">
+                            <div class="empty-icon">🅿️</div>
+                            <p>Parking is empty. Park a vehicle to get started!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vehicle History -->
+            <section class="history-section">
+                <h2>Recent Exits</h2>
+                <div class="history-container" id="history-container">
+                    <p class="no-history">No vehicles have exited yet.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-message" id="toast-message"></span>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/parking.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print Job Scheduler</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="printer-icon">🖨️</div>
+                <h1>Print Job Scheduler</h1>
+                <p class="subtitle">Queue-based FIFO Print Management System</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Statistics Dashboard -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="queue-size">0</div>
+                        <div class="stat-label">Jobs in Queue</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="processed-count">0</div>
+                        <div class="stat-label">Jobs Processed</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📄</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="total-pages">0</div>
+                        <div class="stat-label">Total Pages</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="avg-pages">0</div>
+                        <div class="stat-label">Avg Pages/Job</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Job Form -->
+            <section class="form-section">
+                <h2>Add New Print Job</h2>
+                <form id="add-job-form">
+                    <div class="form-group">
+                        <label for="document-name">Document Name</label>
+                        <input type="text" id="document-name" name="document_name" 
+                               placeholder="Enter document name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pages">Number of Pages</label>
+                        <input type="number" id="pages" name="pages" 
+                               min="1" placeholder="Enter number of pages" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">➕</span>
+                        Add to Queue
+                    </button>
+                </form>
+            </section>
+
+            <!-- Queue Actions -->
+            <section class="actions-section">
+                <button id="process-btn" class="btn btn-success" disabled>
+                    <span class="btn-icon">▶️</span>
+                    Process Next Job
+                </button>
+                <button id="clear-btn" class="btn btn-danger" disabled>
+                    <span class="btn-icon">🗑️</span>
+                    Clear Queue
+                </button>
+            </section>
+
+            <!-- Queue Visualization -->
+            <section class="queue-section">
+                <h2>Print Queue <span class="queue-badge" id="queue-badge">0</span></h2>
+                <div class="queue-container">
+                    <div class="queue-printer">
+                        <div class="printer-display">
+                            <div class="printer-status" id="printer-status">Ready</div>
+                            <div class="printer-icon-large">🖨️</div>
+                        </div>
+                    </div>
+                    <div class="queue-line" id="queue-line">
+                        <div class="queue-empty" id="queue-empty">
+                            <div class="empty-icon">📭</div>
+                            <p>Queue is empty. Add a print job to get started!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Job History -->
+            <section class="history-section">
+                <h2>Recent Jobs</h2>
+                <div class="history-container" id="history-container">
+                    <p class="no-history">No jobs processed yet.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-message" id="toast-message"></span>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
